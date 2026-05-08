@@ -47,8 +47,13 @@ namespace SmartAppointmentScheduler.Controllers
         {
             List<TimeSlot> timeSlots = new List<TimeSlot>();
 
-            DateTime dateValue = DateTime.Parse(dateString);
-            timeSlots = _context.TimeSlots.Where(x => x.Date == dateValue && x.IsAvailable).ToList();
+            DateTime dateValue = DateTime.Parse(dateString).Date;
+
+            timeSlots = _context.TimeSlots
+                .Where(x => x.Date >= dateValue &&
+                            x.Date < dateValue.AddDays(1) &&
+                            x.IsAvailable)
+                .ToList();
             if (timeSlots.Count == 0) { return BadRequest(); }
             return Ok(timeSlots);
         }
