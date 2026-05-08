@@ -36,6 +36,17 @@ namespace SmartAppointmentScheduler.Controllers
             if (_context.Users.Any(u => u.Email == dto.Email))
                 return BadRequest("Email already exist");
 
+            if (string.IsNullOrWhiteSpace(dto.Email) ||
+        string.IsNullOrWhiteSpace(dto.Password) ||
+        string.IsNullOrWhiteSpace(dto.Username) ||
+        dto.Email.Trim().ToLower() == "string" ||
+        dto.Password.Trim().ToLower() == "string" ||
+        dto.Username.Trim().ToLower() == "string")
+            {
+                return BadRequest("Please enter valid details");
+            }
+
+
             var user = new User
             {
                 Email = dto.Email,
@@ -49,6 +60,7 @@ namespace SmartAppointmentScheduler.Controllers
             // Save the user in database
             await _context.SaveChangesAsync();
             return Ok("User Register Successfully");
+            
         }
 
         [HttpPost("login")]
